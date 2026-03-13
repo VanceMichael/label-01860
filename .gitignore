@@ -1,0 +1,38 @@
+# Java / Maven
+backend/target/
+backend/*.jar
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+
+# Node / Frontend
+frontend-user/node_modules/
+frontend-user/dist/
+frontend-user/.vite/
+frontend-admin/node_modules/
+frontend-admin/dist/
+frontend-admin/.vite/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker
+mysql_data/

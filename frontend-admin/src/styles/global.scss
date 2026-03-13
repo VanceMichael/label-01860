@@ -1,0 +1,52 @@
+:root {
+  --mc-green:#71A600;--mc-green-dark:#5A8A00;--mc-green-light:#8BC34A;--mc-green-glow:rgba(113,166,0,0.35);
+  --bg-deep:#0a0a14;--bg-dark:#12121f;--bg-surface:#1a1a2e;--bg-sidebar:#0e0e1a;
+  --glass-bg:rgba(255,255,255,0.05);--glass-border:rgba(255,255,255,0.06);
+  --text-primary:#EAEAEA;--text-secondary:#9CA3AF;--text-muted:#555;
+  --radius-lg:16px;--radius-md:12px;--radius-sm:8px;
+  --font-pixel:'Silkscreen',monospace;--font-body:'Noto Sans SC',system-ui,sans-serif;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scrollbar-width:thin;scrollbar-color:var(--mc-green-dark) var(--bg-deep)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg-deep)}::-webkit-scrollbar-thumb{background:var(--mc-green-dark);border-radius:3px}
+body{font-family:var(--font-body);background:var(--bg-dark);color:var(--text-primary);-webkit-font-smoothing:antialiased}
+
+.el-menu{border-right:none !important}
+
+// Element Plus 主题覆盖
+.el-button--primary{--el-button-bg-color:var(--mc-green)!important;--el-button-border-color:var(--mc-green)!important;--el-button-hover-bg-color:var(--mc-green-dark)!important;--el-button-hover-border-color:var(--mc-green-dark)!important;--el-button-active-bg-color:var(--mc-green-dark)!important;--el-button-active-border-color:var(--mc-green-dark)!important}
+.el-tag--success{--el-tag-bg-color:rgba(113,166,0,0.1)!important;--el-tag-border-color:rgba(113,166,0,0.2)!important;--el-tag-text-color:var(--mc-green)!important}
+.el-input__wrapper{background:rgba(255,255,255,0.04)!important;border:1px solid rgba(255,255,255,0.08)!important;box-shadow:none!important;border-radius:var(--radius-sm)!important;transition:all .2s!important;
+  &:hover{border-color:rgba(255,255,255,0.12)!important}
+  &.is-focus{border-color:var(--mc-green)!important;box-shadow:0 0 0 3px rgba(113,166,0,0.12)!important}
+}
+.el-input__inner{color:var(--text-primary)!important;&::placeholder{color:var(--text-muted)!important}}
+.el-input__prefix .el-icon{color:var(--text-muted)!important}
+.el-select .el-input__wrapper{background:rgba(255,255,255,0.04)!important}
+.el-table{--el-table-bg-color:transparent!important;--el-table-tr-bg-color:transparent!important;--el-table-header-bg-color:rgba(255,255,255,0.02)!important;--el-table-row-hover-bg-color:rgba(113,166,0,0.04)!important;--el-table-border-color:rgba(255,255,255,0.04)!important;--el-table-text-color:var(--text-primary)!important;--el-table-header-text-color:var(--text-secondary)!important;color:var(--text-primary)!important;
+  th.el-table__cell{font-weight:600!important;font-size:13px!important}
+}
+.el-dialog{--el-dialog-bg-color:var(--bg-surface)!important;border:1px solid rgba(255,255,255,0.06)!important;border-radius:var(--radius-lg)!important;box-shadow:0 16px 48px rgba(0,0,0,0.5)!important}
+.el-dialog__header{border-bottom:1px solid rgba(255,255,255,0.04)!important}
+.el-dialog__title{color:var(--text-primary)!important;font-weight:600!important}
+.el-dialog__body{color:var(--text-primary)!important}
+.el-form-item__label{color:var(--text-secondary)!important;font-size:13px!important}
+.el-textarea__inner{background:rgba(255,255,255,0.04)!important;border:1px solid rgba(255,255,255,0.08)!important;color:var(--text-primary)!important;border-radius:var(--radius-sm)!important;box-shadow:none!important;&:focus{border-color:var(--mc-green)!important}}
+.el-radio__label{color:var(--text-secondary)!important}
+.el-radio__input.is-checked .el-radio__inner{background:var(--mc-green)!important;border-color:var(--mc-green)!important}
+.el-radio__input.is-checked+.el-radio__label{color:var(--mc-green)!important}
+.el-switch.is-checked .el-switch__core{background-color:var(--mc-green)!important;border-color:var(--mc-green)!important}
+.el-pagination{--el-pagination-bg-color:transparent!important;--el-pagination-text-color:var(--text-secondary)!important;--el-pagination-hover-color:var(--mc-green)!important;
+  button,.el-pager li{background:rgba(255,255,255,0.04)!important;color:var(--text-secondary)!important;border-radius:6px!important;
+    &:hover{color:var(--mc-green)!important}&.is-active{background:var(--mc-green)!important;color:#fff!important}
+  }
+}
+.el-overlay{backdrop-filter:blur(4px)}
+.el-dropdown-menu{background:var(--bg-surface)!important;border:1px solid rgba(255,255,255,0.06)!important;border-radius:var(--radius-sm)!important}
+.el-dropdown-menu__item{color:var(--text-secondary)!important;&:hover{background:rgba(113,166,0,0.08)!important;color:var(--mc-green)!important}}
+.el-popper{background:var(--bg-surface)!important;border:1px solid rgba(255,255,255,0.06)!important;border-radius:var(--radius-sm)!important;box-shadow:0 8px 24px rgba(0,0,0,0.4)!important}
+.el-popper__arrow::before{background:var(--bg-surface)!important;border-color:rgba(255,255,255,0.06)!important}
+.el-popper.is-light{border-color:rgba(255,255,255,0.06)!important}
+.el-popper.is-light .el-popper__arrow::before{border-color:rgba(255,255,255,0.06)!important;background:var(--bg-surface)!important}
+.el-empty__description p{color:var(--text-muted)!important}
