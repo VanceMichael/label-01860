@@ -65,15 +65,43 @@
         </div>
       </transition>
     </Teleport>
+
+    <section class="section feedback-section">
+      <h2 class="section-title"><i class="ri-feedback-fill"></i> 玩家留言板</h2>
+      <div class="container">
+        <div class="feedback-container">
+          <div class="feedback-form glass-card" v-if="isLoggedIn">
+            <h3>发表您的留言</h3>
+            <textarea v-model="feedbackContent" placeholder="请输入您的建议或反馈..." maxlength="1000"></textarea>
+            <div class="feedback-actions">
+              <span class="char-count">{{feedbackContent.length}}/1000</span>
+              <button class="btn btn-primary" @click="submitFeedback" :disabled="!feedbackContent.trim() || submitting">
+                <i v-if="submitting" class="ri-loader-4-line spin"></i>
+                <span v-else>提交留言</span>
+              </button>
+            </div>
+          </div>
+          <div class="feedback-login glass-card" v-else>
+            <i class="ri-user-smile-line"></i>
+            <p>登录后即可发表留言</p>
+            <router-link to="/login" class="btn btn-primary">立即登录</router-link>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { publicApi } from '../api'
+import { publicApi, feedbackApi } from '../api'
 import { showToast } from '../components/Toast.vue'
+import { useAuthStore } from '../store/auth'
 
+const authStore = useAuthStore()
 const serverStatus=ref(null), announcements=ref([]), showModal=ref(false), curAnn=ref({})
+const feedbackContent=ref(''), submitting=ref(false)
+const isLoggedIn=ref(authStore.isLoggedIn)
 const features=[
   {icon:'ri-sword-line',title:'生存冒险',desc:'原汁原味的生存体验，丰富的自然生态和地下城探索'},
   {icon:'ri-building-line',title:'创造天地',desc:'无限创造力释放，建造属于你的梦想世界'},
@@ -85,6 +113,13 @@ const features=[
 function pStyle(i){return{left:`${Math.random()*100}%`,top:`${Math.random()*100}%`,animationDelay:`${Math.random()*6}s`,animationDuration:`${4+Math.random()*5}s`,width:`${2+Math.random()*3}px`,height:`${2+Math.random()*3}px`,opacity:0.15+Math.random()*0.25}}
 function copyIp(){if(serverStatus.value){navigator.clipboard.writeText(serverStatus.value.serverIp);showToast('服务器IP已复制到剪贴板')}}
 function openAnn(a){curAnn.value=a;showModal.value=true}
+async function submitFeedback(){
+  if(!feedbackContent.value.trim()||submitting.value)return
+  submitting.value=true
+  try{await feedbackApi.create({content:feedbackContent.value.trim()});feedbackContent.value='';showToast('留言提交成功，感谢您的反馈！')}
+  catch(e){showToast(e.message||'提交失败，请重试')}
+  finally{submitting.value=false}
+}
 onMounted(async()=>{try{const[s,a]=await Promise.all([publicApi.getServerStatus(),publicApi.getAnnouncements({page:1,size:6,status:1})]);serverStatus.value=s.data;announcements.value=a.data.records||[]}catch{}})
 </script>
 

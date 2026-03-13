@@ -95,6 +95,22 @@ CREATE TABLE IF NOT EXISTS `operation_log` (
     INDEX `idx_module` (`module`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- ----------------------------
+-- 玩家留言表
+-- ----------------------------
+CREATE TABLE IF NOT EXISTS `feedback` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `user_id` BIGINT NOT NULL,
+    `content` TEXT NOT NULL,
+    `status` TINYINT DEFAULT 0 COMMENT '0=待处理,1=已处理,2=已回复',
+    `reply` TEXT DEFAULT NULL,
+    `reply_admin_id` BIGINT DEFAULT NULL,
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX `idx_user_id` (`user_id`),
+    INDEX `idx_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ============================================================
 -- 初始数据
 -- ============================================================
