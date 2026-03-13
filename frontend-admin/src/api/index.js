@@ -64,4 +64,10 @@ export const logApi = {
   list: params => api.get('/logs', { params })
 }
 
+export const feedbackApi = {
+  list: params => api.get('/feedback', { params }),
+  reply: (id, data) => api.put(`/feedback/${id}/reply`, data),
+  delete: id => api.delete(`/feedback/${id}`)
+}
+
 export default api

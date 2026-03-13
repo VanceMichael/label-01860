@@ -10,6 +10,7 @@
         <el-menu-item index="/users"><i class="ri-group-line mi"></i><span>用户管理</span></el-menu-item>
         <el-menu-item index="/announcements"><i class="ri-megaphone-line mi"></i><span>公告管理</span></el-menu-item>
         <el-menu-item index="/faqs"><i class="ri-question-answer-line mi"></i><span>FAQ管理</span></el-menu-item>
+        <el-menu-item index="/feedbacks"><i class="ri-chat-3-line mi"></i><span>留言管理</span></el-menu-item>
         <el-menu-item index="/server"><i class="ri-server-line mi"></i><span>服务器状态</span></el-menu-item>
         <el-menu-item index="/logs"><i class="ri-file-list-3-line mi"></i><span>操作日志</span></el-menu-item>
       </el-menu>
@@ -38,7 +39,7 @@ import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../store/auth'
 const route=useRoute(),router=useRouter(),authStore=useAuthStore()
-const titles={'/dashboard':'仪表盘','/users':'用户管理','/announcements':'公告管理','/faqs':'FAQ管理','/server':'服务器状态','/logs':'操作日志'}
+const titles={'/dashboard':'仪表盘','/users':'用户管理','/announcements':'公告管理','/faqs':'FAQ管理','/feedbacks':'留言管理','/server':'服务器状态','/logs':'操作日志'}
 const pageTitle=computed(()=>titles[route.path]||'管理后台')
 onMounted(async()=>{if(authStore.token&&!authStore.user){try{await authStore.fetchUser()}catch{authStore.logout();router.push('/login')}}})
 function handleCmd(c){if(c==='logout'){authStore.logout();router.push('/login')}}

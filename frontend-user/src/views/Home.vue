@@ -53,6 +53,8 @@
       </div>
     </section>
 
+    <FeedbackBoard />
+
     <Teleport to="body">
       <transition name="modal">
         <div class="modal-mask" v-if="showModal" @click.self="showModal=false">
@@ -72,6 +74,7 @@
 import { ref, onMounted } from 'vue'
 import { publicApi } from '../api'
 import { showToast } from '../components/Toast.vue'
+import FeedbackBoard from '../components/FeedbackBoard.vue'
 
 const serverStatus=ref(null), announcements=ref([]), showModal=ref(false), curAnn=ref({})
 const features=[

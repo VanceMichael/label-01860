@@ -81,6 +81,25 @@ CREATE TABLE IF NOT EXISTS `player_stat` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
+-- 玩家留言表
+-- ----------------------------
+CREATE TABLE IF NOT EXISTS `feedback` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `user_id` BIGINT NOT NULL,
+    `content` TEXT NOT NULL,
+    `contact` VARCHAR(200) DEFAULT NULL COMMENT '联系方式',
+    `status` TINYINT DEFAULT 0 COMMENT '0=待处理,1=已处理,2=已忽略',
+    `reply` TEXT DEFAULT NULL COMMENT '管理员回复',
+    `reply_admin_id` BIGINT DEFAULT NULL,
+    `reply_at` DATETIME DEFAULT NULL,
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX `idx_user_id` (`user_id`),
+    INDEX `idx_status` (`status`),
+    FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------
 -- 操作日志表
 -- ----------------------------
 CREATE TABLE IF NOT EXISTS `operation_log` (
@@ -209,6 +228,17 @@ INSERT INTO `player_stat` (`player_name`, `uuid`, `play_time_minutes`, `achievem
 ('PixelArtist',     'b8c9d0e1-f2a3-4567-bcde-678901234567',  5500, 35, 420000,  1200, '2024-06-28 20:00:00', '2024-05-01 14:00:00'),
 ('FarmMaster',      'c9d0e1f2-a3b4-5678-cdef-789012345678',  4800, 42, 180000,  4500, '2024-06-29 16:00:00', '2024-05-10 09:00:00'),
 ('SkyWarrior',      'd0e1f2a3-b4c5-6789-defa-890123456789',  3200, 28,  60000, 22000, '2024-06-29 23:00:00', '2024-06-01 18:00:00');
+
+-- ----------------------------
+-- 玩家留言数据 (5条)
+-- ----------------------------
+INSERT INTO `feedback` (`user_id`, `content`, `contact`, `status`, `reply`, `reply_admin_id`, `reply_at`, `created_at`) VALUES
+(2, '服务器太棒了！希望能增加更多的小游戏模式，比如起床战争和空岛战争。游戏体验非常流畅，继续加油！', 'steve@mcserver.com', 1, '感谢您的支持！我们正在考虑新增小游戏模式，请继续关注我们的公告。', 1, '2024-06-20 10:00:00', '2024-06-18 14:30:00'),
+(3, '建议增加领地传送功能，每次跑图太费时间了。另外，希望能优化一下服务器的TPS，有时候会卡。', NULL, 0, NULL, NULL, NULL, '2024-06-25 09:15:00'),
+(4, '请问什么时候会更新到1.21版本？很期待新版本的内容！', 'creeper@qq.com', 1, '我们会在Mojang发布稳定版后尽快评估更新，请耐心等待。', 1, '2024-06-26 14:00:00', '2024-06-26 11:20:00'),
+(5, '希望能增加玩家商店系统，方便玩家之间交易物品。现在只能靠喊话交易太不方便了。', NULL, 0, NULL, NULL, NULL, '2024-06-27 16:45:00'),
+(6, '举报有玩家使用外挂，ID：Hacker123，在生存区恶意破坏别人建筑，请管理员处理。', NULL, 2, '已处理，该玩家已被封禁。', 1, '2024-06-28 09:00:00', '2024-06-28 08:30:00'),
+(7, '建议增加每日签到奖励系统，鼓励玩家每天上线。另外，节日活动能不能多搞一些？', 'nether@mc.com', 0, NULL, NULL, NULL, '2024-06-29 12:00:00');
 
 -- ----------------------------
 -- 操作日志数据 (8条)
