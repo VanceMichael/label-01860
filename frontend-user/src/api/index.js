@@ -30,4 +30,9 @@ export const publicApi = {
   getPlayerStats: () => api.get('/players/stats')
 }
 
+export const feedbackApi = {
+  create: data => api.post('/feedback', data),
+  getMyFeedbacks: params => api.get('/feedback/my', { params })
+}
+
 export default api
