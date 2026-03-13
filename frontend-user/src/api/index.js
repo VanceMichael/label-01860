@@ -27,7 +27,13 @@ export const publicApi = {
   getAnnouncements: params => api.get('/announcements', { params }),
   getFaqs: params => api.get('/faqs', { params }),
   getRanking: params => api.get('/players/ranking', { params }),
-  getPlayerStats: () => api.get('/players/stats')
+  getPlayerStats: () => api.get('/players/stats'),
+  getPublicFeedbacks: limit => api.get('/feedback/public', { params: { limit } })
+}
+
+export const feedbackApi = {
+  create: data => api.post('/feedback', data),
+  getMyFeedbacks: params => api.get('/feedback/my', { params })
 }
 
 export default api
